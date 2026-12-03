@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>导航栏示例</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f5f7fa;
+    }
+
+    /* 顶栏：浅蓝渐变背景，和截图一致 */
+    .navbar {
+      width: 100%;
+      height: 56px;
+      background: linear-gradient(90deg, #e9f2ff 0%, #d6e8ff 100%);
+      border-bottom: 1px solid #c9ddff;
+    }
+
+    /* 内容区居中，宽度固定 */
+    .navbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      height: 100%;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    /* Logo */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      font-weight: 600;
+      color: #006eff;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .logo svg { width: 32px; height: 24px; }
+
+    /* 导航链接 */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 15px;
+      color: #2b3a4f;
+      text-decoration: none;
+      padding: 4px 0;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: #006eff; }
+    /* 当前页高亮（截图里"大典"的效果） */
+    .nav-links a.active {
+      color: #006eff;
+      font-weight: 500;
+    }
+
+    /* 搜索框：把右侧内容推到最右 */
+    .spacer { flex: 1; }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      width: 240px;
+      height: 32px;
+      padding: 0 10px;
+      background: #fff;
+      border: 1px solid #cfd8e3;
+      border-radius: 3px;
+      transition: border-color 0.15s;
+    }
+    .search-box:focus-within { border-color: #006eff; }
+    .search-box svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      stroke: #999;
+    }
+    .search-box input {
+      flex: 1;
+      margin-left: 6px;
+      border: none;
+      outline: none;
+      font-size: 13px;
+      color: #333;
+      background: transparent;
+    }
+    .search-box input::placeholder { color: #999; }
+
+    /* 右侧链接 */
+    .right-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+    .right-links a {
+      font-size: 13px;
+      color: #2b3a4f;
+      text-decoration: none;
+    }
+    .right-links a:hover { color: #006eff; }
+
+    /* 注册按钮 */
+    .btn-register {
+      height: 32px;
+      padding: 0 18px;
+      display: inline-flex;
+      align-items: center;
+      background: #006eff;
+      color: #fff !important;
+      font-size: 13px;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .btn-register:hover { background: #0058d1; }
+
+    /* 页面主体留白，方便看效果 */
+    .page-body {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 40px;
+      background: #fff;
+      border-radius: 8px;
+      color: #666;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <!-- Logo -->
+      <a href="#" class="logo">
+        <svg viewBox="0 0 48 32" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 26h27a8 8 0 0 0 1.5-15.9A12 12 0 0 0 15.5 8.5 9 9 0 0 0 10 26z" fill="#006eff"/>
+        </svg>
+        示例云
+      </a>
+
+      <!-- 导航：只保留首页 -->
+      <ul class="nav-links">
+        <li><a href="#" class="active">首页</a></li>
+      </ul>
+
+      <div class="spacer"></div>
+
+      <!-- 搜索框 -->
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M20 20l-4-4"/>
+        </svg>
+        <input type="text" placeholder="搜索产品与文档">
+      </div>
+
+      <!-- 登录 / 注册 -->
+      <div class="right-links">
+        <a href="#">登录</a>
+        <a href="#" class="btn-register">注册</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-body">
+    这里是页面内容区域，用来衬托顶栏效果
+  </div>
+</body>
+</html>

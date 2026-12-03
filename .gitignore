@@ -1,0 +1,51 @@
+# ===== 敏感配置：绝对不要上传 =====
+**/.env
+**/.env.*
+!**/.env.example
+
+# ===== Python 虚拟环境和缓存 =====
+backend/venv/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# ===== 本地数据库和用户数据 =====
+backend/instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# ===== 前端依赖和构建产物 =====
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+
+# ===== 日志 =====
+*.log
+logs/
+
+# ===== 编辑器配置 =====
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ===== 操作系统垃圾文件 =====
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ===== 本地环境文件 =====
+*.local
